@@ -1,0 +1,9 @@
+# HUONGIU TOPIK AI: a static chat page (public/) plus one Netlify Function
+# (netlify/functions/chat.mts) that calls Claude through Netlify AI Gateway.
+# No build step: Netlify installs npm dependencies and bundles the function.
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

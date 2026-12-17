@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>HUONGIU TOPIK AI · Từ vựng tiếng Hàn</title>
+    <meta name="description" content="Chatbot từ vựng TOPIK song ngữ Hàn – Việt: nghĩa, ví dụ và bản dịch tiếng Việt." />
+    <meta name="theme-color" content="#f7b8cc" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Gowun+Dodum&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">한</div>
+          <div>
+            <h1>HUONGIU <span>TOPIK AI</span></h1>
+            <p class="sub">Từ vựng TOPIK · 한국어 – Tiếng Việt</p>
+          </div>
+        </div>
+        <span id="status" class="status" title="Trạng thái kết nối AI">
+          <i></i><b>AI sẵn sàng</b>
+        </span>
+      </header>
+
+      <div id="demoBanner" class="demo-banner" hidden>
+        <strong>Chế độ DEMO</strong> — Không kết nối được AI, đang hiển thị câu trả lời mẫu có sẵn.
+        <span lang="ko">데모 모드: 예시 답변입니다.</span>
+      </div>
+
+      <main id="chat" class="chat" aria-live="polite">
+        <section class="welcome" id="welcome">
+          <div class="welcome-card">
+            <p class="hello" lang="ko">안녕하세요! 👋</p>
+            <p>
+              Mình là <strong>HUONGIU TOPIK AI</strong>. Hỏi mình bất kỳ từ vựng tiếng Hàn nào — mình sẽ giải thích
+              <strong>nghĩa</strong>, <strong>cấp độ TOPIK</strong>, kèm <strong>câu ví dụ</strong> và
+              <strong>bản dịch tiếng Việt</strong>.
+            </p>
+          </div>
+          <p class="suggest-label">Gợi ý câu hỏi · 추천 질문</p>
+          <div class="suggestions" id="suggestions">
+            <button type="button">Từ vựng TOPIK I chủ đề gia đình</button>
+            <button type="button">공부하다 nghĩa là gì?</button>
+            <button type="button">Phân biệt 보다 và 구경하다</button>
+            <button type="button">Từ vựng TOPIK II chủ đề kinh tế</button>
+            <button type="button">Cho ví dụ với từ 약속</button>
+            <button type="button">Từ vựng chủ đề thời tiết</button>
+          </div>
+        </section>
+      </main>
+
+      <form id="form" class="composer" autocomplete="off">
+        <label for="input" class="sr-only">Nhập câu hỏi</label>
+        <textarea
+          id="input"
+          rows="1"
+          maxlength="1000"
+          placeholder="Nhập từ tiếng Hàn hoặc câu hỏi… (vd: 사랑 nghĩa là gì?)"
+          required
+        ></textarea>
+        <button id="send" type="submit" aria-label="Gửi">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" />
+          </svg>
+        </button>
+      </form>
+      <p class="footnote">AI có thể mắc lỗi — hãy đối chiếu với từ điển khi ôn thi. · Enter để gửi, Shift+Enter xuống dòng</p>
+    </div>
+
+    <script src="/demo-data.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
