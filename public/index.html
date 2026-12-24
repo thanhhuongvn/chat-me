@@ -4,78 +4,126 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>HUONGIU TOPIK AI · Từ vựng tiếng Hàn</title>
-    <meta name="description" content="Chatbot từ vựng TOPIK song ngữ Hàn – Việt: nghĩa, ví dụ và bản dịch tiếng Việt." />
-    <meta name="theme-color" content="#f7b8cc" />
+    <meta name="description" content="HUONGIU TOPIK AI는 베트남인 한국어 학습자를 위해 TOPIK 어휘의 의미, 발음, 활용 예문 및 베트남어 번역을 제공하는 AI 기반 한국어 어휘 학습 챗봇이다." />
+    <meta name="theme-color" content="#ffe8f0" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+    <!-- online-only -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Gowun+Dodum&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- /online-only -->
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <a class="skip" href="#input" data-i18n="skip"></a>
+    <svg class="petals" viewBox="0 0 400 300" aria-hidden="true">
+      <defs><path id="petal" d="M0 0C-9-10-10-24-3-32L0-28 3-32C10-24 9-10 0 0Z" /></defs>
+      <g id="flower" transform="translate(318 66) scale(1.9)">
+        <use href="#petal" /><use href="#petal" transform="rotate(72)" /><use href="#petal" transform="rotate(144)" /><use href="#petal" transform="rotate(216)" /><use href="#petal" transform="rotate(288)" />
+      </g>
+      <use href="#petal" transform="translate(190 60) rotate(40)" /><use href="#petal" transform="translate(236 168) rotate(-65) scale(.8)" /><use href="#petal" transform="translate(352 210) rotate(110)" />
+    </svg>
+
     <div class="app">
       <header class="top">
         <div class="brand">
-          <div class="logo" aria-hidden="true">한</div>
-          <div>
+          <div class="logo" aria-hidden="true" lang="ko">한</div>
+          <div class="brand-text">
             <h1>HUONGIU <span>TOPIK AI</span></h1>
-            <p class="sub">Từ vựng TOPIK · 한국어 – Tiếng Việt</p>
+            <p class="sub" data-i18n="tagline"></p>
           </div>
         </div>
-        <span id="status" class="status" title="Trạng thái kết nối AI">
-          <i></i><b>AI sẵn sàng</b>
-        </span>
+        <div class="actions">
+          <button id="status" class="status checking" type="button"><i aria-hidden="true"></i><b></b></button>
+          <div class="langs" role="group" data-i18n-label="language">
+            <button type="button" data-lang="ko" lang="ko">한국어</button>
+            <button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+          </div>
+          <button id="newChat" class="btn primary" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            <span data-i18n="newChat"></span>
+          </button>
+          <button id="menu" class="btn icon" type="button" aria-expanded="false" aria-controls="side" data-i18n-label="menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+          </button>
+        </div>
       </header>
 
-      <div id="demoBanner" class="demo-banner" hidden>
-        <strong>Chế độ DEMO</strong> — Không kết nối được AI, đang hiển thị câu trả lời mẫu có sẵn.
-        <span lang="ko">데모 모드: 예시 답변입니다.</span>
+      <div class="layout">
+        <div id="backdrop" class="backdrop" hidden></div>
+        <aside id="side" class="side">
+          <button id="closeSide" class="btn icon close" type="button" data-i18n-label="close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <form id="explorer" class="panel">
+            <h2 data-i18n="explorerTitle"></h2>
+            <fieldset>
+              <legend data-i18n="level"></legend>
+              <div class="options" id="levels"></div>
+            </fieldset>
+            <fieldset>
+              <legend data-i18n="topic"></legend>
+              <div class="options wrap" id="topics"></div>
+            </fieldset>
+            <button class="btn primary full" type="submit" data-i18n="explore"></button>
+          </form>
+          <section class="panel project">
+            <h2 data-i18n="projectTitle"></h2>
+            <p lang="ko">2026-2 AI융합·에듀테크 현장연구 프로젝트</p>
+            <button id="aboutOpen" class="btn full" type="button" data-i18n="aboutOpen"></button>
+            <!-- online-only -->
+            <a class="btn full" href="/HUONGIU_TOPIK_AI_DEMO.html" download="HUONGIU_TOPIK_AI_DEMO.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+              <span data-i18n="download"></span>
+            </a>
+            <p class="hint" data-i18n="downloadHint"></p>
+            <!-- /online-only -->
+          </section>
+        </aside>
+
+        <div class="main">
+          <div id="banner" class="banner" role="status" hidden></div>
+          <main id="chat" class="chat" tabindex="-1">
+            <section class="welcome" id="welcome">
+              <h2 data-i18n="welcomeTitle"></h2>
+              <p data-i18n="welcomeText"></p>
+              <h3 data-i18n="suggestTitle"></h3>
+              <div class="suggestions" id="suggestions"></div>
+            </section>
+            <div id="log" role="log" aria-live="polite" aria-relevant="additions"></div>
+          </main>
+          <form id="form" class="composer" autocomplete="off">
+            <label for="input" class="sr-only" data-i18n="inputLabel"></label>
+            <textarea id="input" rows="1" maxlength="1000"></textarea>
+            <button id="send" type="submit" data-i18n-label="send">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+            </button>
+          </form>
+          <p id="footnote" class="footnote"></p>
+        </div>
       </div>
-
-      <main id="chat" class="chat" aria-live="polite">
-        <section class="welcome" id="welcome">
-          <div class="welcome-card">
-            <p class="hello" lang="ko">안녕하세요! 👋</p>
-            <p>
-              Mình là <strong>HUONGIU TOPIK AI</strong>. Hỏi mình bất kỳ từ vựng tiếng Hàn nào — mình sẽ giải thích
-              <strong>nghĩa</strong>, <strong>cấp độ TOPIK</strong>, kèm <strong>câu ví dụ</strong> và
-              <strong>bản dịch tiếng Việt</strong>.
-            </p>
-          </div>
-          <p class="suggest-label">Gợi ý câu hỏi · 추천 질문</p>
-          <div class="suggestions" id="suggestions">
-            <button type="button">Từ vựng TOPIK I chủ đề gia đình</button>
-            <button type="button">공부하다 nghĩa là gì?</button>
-            <button type="button">Phân biệt 보다 và 구경하다</button>
-            <button type="button">Từ vựng TOPIK II chủ đề kinh tế</button>
-            <button type="button">Cho ví dụ với từ 약속</button>
-            <button type="button">Từ vựng chủ đề thời tiết</button>
-          </div>
-        </section>
-      </main>
-
-      <form id="form" class="composer" autocomplete="off">
-        <label for="input" class="sr-only">Nhập câu hỏi</label>
-        <textarea
-          id="input"
-          rows="1"
-          maxlength="1000"
-          placeholder="Nhập từ tiếng Hàn hoặc câu hỏi… (vd: 사랑 nghĩa là gì?)"
-          required
-        ></textarea>
-        <button id="send" type="submit" aria-label="Gửi">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" />
-          </svg>
-        </button>
-      </form>
-      <p class="footnote">AI có thể mắc lỗi — hãy đối chiếu với từ điển khi ôn thi. · Enter để gửi, Shift+Enter xuống dòng</p>
     </div>
 
-    <script src="/demo-data.js"></script>
-    <script src="/app.js"></script>
+    <dialog id="about" aria-labelledby="aboutTitle">
+      <div class="dialog-head">
+        <h2 id="aboutTitle" data-i18n="aboutTitle"></h2>
+        <button id="aboutClose" class="btn icon" type="button" data-i18n-label="close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <p class="course"><b data-i18n="aboutCourseLabel"></b> <span lang="ko">2026-2 AI융합·에듀테크 현장연구 프로젝트</span></p>
+      <p class="summary" data-i18n="aboutSummary"></p>
+      <h3 data-i18n="aboutFeaturesTitle"></h3>
+      <ul data-i18n-list="aboutFeatures"></ul>
+      <h3 data-i18n="aboutHowTitle"></h3>
+      <p data-i18n="aboutHow"></p>
+      <h3 data-i18n="aboutLimitsTitle"></h3>
+      <ul data-i18n-list="aboutLimits"></ul>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/samples.js"></script>
+    <script src="/js/app.js"></script>
   </body>
 </html>
