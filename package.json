@@ -1,11 +1,13 @@
 {
   "name": "huongiu-topik-ai",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "HUONGIU TOPIK AI – bilingual Korean–Vietnamese TOPIK vocabulary chatbot",
   "scripts": {
-    "dev": "netlify dev"
+    "dev": "netlify dev",
+    "build:demo": "node scripts/build-demo.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0"
